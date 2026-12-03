@@ -7,7 +7,8 @@ import { SAMPLE_STATUSES } from '../core/enums.ts'
 import { personField, projectField, tagsOf } from './formKit.ts'
 import { L, actionLabel, formatDateTime, sampleStatusLabel } from './i18n.ts'
 import { formatError, sampleFieldDefs, useQuery, type LabApi, type Page } from './model.ts'
-import { Button, Checkbox, Pill, Tag, icon, ICON, sampleTypeIcon } from './primitives.ts'
+import { Button, Checkbox, Pill, Tag, icon, ICON } from './primitives.ts'
+import { sampleTypeIcon } from './type-icons.tsx'
 import { freeSlots, slotOptions, StorageTree } from './storage.tsx'
 import {
   DetailShell, Empty, FilterTabs, FormModal, Kv, LabelModal, Loading, MoreMenu, Notice, PrimaryAction, Row, SearchField, Section, SelectMenu, StatusTag, Timeline, S,
@@ -293,7 +294,7 @@ export function SamplesView({ lab }: { lab: LabApi }): ReactNode {
           <Row
             key={s.id}
             lead={<Checkbox className={S.checkOnly} checked={selected.has(s.id)} label={`${L('选择', 'Select')} ${s.name}`} onChange={on => { toggle(s.id, on) }} />}
-            glyph={sampleTypeIcon(types.find(([k]) => k === s.type)?.[1].icon)}
+            glyph={sampleTypeIcon(types.find(([k]) => k === s.type)?.[1].icon, s.type)}
             title={s.name}
             meta={[s.barcode, s.locationPath ?? s.holder, types.find(([k]) => k === s.type)?.[1].label].filter(Boolean).join(' · ')}
             end={<StatusTag status={s.status} label={sampleStatusLabel(s.status)} />}

@@ -1,4 +1,4 @@
-import { SAMPLE_TYPE_ICONS, type SampleTypeIcon } from './enums.ts'
+import { defaultTypeIcon, isSampleTypeIcon, type SampleTypeIcon } from './enums.ts'
 import { invalid } from './errors.ts'
 import type { LabStore } from './store.ts'
 
@@ -37,14 +37,14 @@ const pick = (key: string, label: string, options: string[]): FieldDef => ({ key
 /** Ready-made sample types and fields; every field is optional so registering stays quick. */
 export const PRESET_CUSTOM_FIELDS: CustomFieldsConfig = {
   sampleTypes: {
-    general: { label: '通用', icon: 'archive', fields: [] },
-    serum: { label: '血清', icon: 'inspect', fields: [num('volume', '体积', 'mL'), pick('hemolysis', '溶血情况', ['无', '轻度', '中度', '重度']), date('collectedAt', '采集日期')] },
-    plasma: { label: '血浆', icon: 'gauge', fields: [num('volume', '体积', 'mL'), pick('anticoagulant', '抗凝剂', ['EDTA', '肝素', '枸橼酸钠']), date('collectedAt', '采集日期')] },
-    tissue: { label: '组织', icon: 'tree', fields: [text('species', '物种'), text('organ', '器官'), pick('preservation', '保存方式', ['液氮', '-80℃', '福尔马林', 'RNAlater']), date('collectedAt', '采集日期')] },
-    cell: { label: '细胞', icon: 'globe', fields: [text('cellLine', '细胞系'), num('passage', '代次'), num('cellCount', '细胞数', '万'), text('medium', '培养基')] },
-    dna: { label: 'DNA', icon: 'branch', fields: [num('concentration', '浓度', 'ng/µL'), num('volume', '体积', 'µL'), num('purity', '纯度 A260/280')] },
-    rna: { label: 'RNA', icon: 'list', fields: [num('concentration', '浓度', 'ng/µL'), num('volume', '体积', 'µL'), num('rin', 'RIN')] },
-    protein: { label: '蛋白', icon: 'data', fields: [num('concentration', '浓度', 'mg/mL'), num('volume', '体积', 'µL'), text('buffer', '缓冲液')] },
+    general: { label: '通用', icon: 'vial', fields: [] },
+    serum: { label: '血清', icon: 'droplet', fields: [num('volume', '体积', 'mL'), pick('hemolysis', '溶血情况', ['无', '轻度', '中度', '重度']), date('collectedAt', '采集日期')] },
+    plasma: { label: '血浆', icon: 'droplets', fields: [num('volume', '体积', 'mL'), pick('anticoagulant', '抗凝剂', ['EDTA', '肝素', '枸橼酸钠']), date('collectedAt', '采集日期')] },
+    tissue: { label: '组织', icon: 'microscope', fields: [text('species', '物种'), text('organ', '器官'), pick('preservation', '保存方式', ['液氮', '-80℃', '福尔马林', 'RNAlater']), date('collectedAt', '采集日期')] },
+    cell: { label: '细胞', icon: 'cell', fields: [text('cellLine', '细胞系'), num('passage', '代次'), num('cellCount', '细胞数', '万'), text('medium', '培养基')] },
+    dna: { label: 'DNA', icon: 'dna', fields: [num('concentration', '浓度', 'ng/µL'), num('volume', '体积', 'µL'), num('purity', '纯度 A260/280')] },
+    rna: { label: 'RNA', icon: 'pipette', fields: [num('concentration', '浓度', 'ng/µL'), num('volume', '体积', 'µL'), num('rin', 'RIN')] },
+    protein: { label: '蛋白', icon: 'molecule', fields: [num('concentration', '浓度', 'mg/mL'), num('volume', '体积', 'µL'), text('buffer', '缓冲液')] },
   },
   material: [text('casNo', 'CAS 号'), pick('hazardClass', '危险类别', ['无', '易燃', '腐蚀', '有毒', '氧化', '易制毒']), pick('storageCondition', '储存条件', ['常温', '2-8℃', '-20℃', '-80℃', '避光'])],
   batch: [num('purity', '纯度', '%'), text('coaNo', '质检单号')],
@@ -54,32 +54,17 @@ export const PRESET_CUSTOM_FIELDS: CustomFieldsConfig = {
 
 export const DEFAULT_CUSTOM_FIELDS: CustomFieldsConfig = PRESET_CUSTOM_FIELDS
 
-/** Keyword (matched against the type key, lower-cased) to icon, for types saved before icons existed. */
-const ICON_BY_KEYWORD: [string, SampleTypeIcon][] = [
-  ['general', 'archive'], ['serum', 'inspect'], ['plasma', 'gauge'], ['tissue', 'tree'], ['cell', 'globe'],
-  ['plasmid', 'shield'], ['dna', 'branch'], ['rna', 'list'], ['protein', 'data'], ['antibody', 'goal'],
-]
-
-/** The icon a sample type shows when none is configured: by well-known name, otherwise a stable pick from its key. */
-export function defaultTypeIcon(key: string): SampleTypeIcon {
-  const k = key.toLowerCase()
-  const hit = ICON_BY_KEYWORD.find(([word]) => k.includes(word))
-  if (hit !== undefined) return hit[1]
-  let h = 0
-  for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  const pool = SAMPLE_TYPE_ICONS.filter(i => i !== 'archive')
-  return pool[h % pool.length] as SampleTypeIcon
-}
-
-/** Add the preset types and fields missing from `current`; nothing existing is changed or removed. */
+/** Add the preset types and fields missing from `current`. Existing fields and a valid icon are kept.
+ *  An icon that is not in the current set is replaced, so names from an older icon set do not all collapse into one glyph. */
 export function mergePresets(current: CustomFieldsConfig): CustomFieldsConfig {
   const missing = (have: readonly FieldDef[], want: readonly FieldDef[]): FieldDef[] => [...have, ...want.filter(w => !have.some(h => h.key === w.key))]
   const sampleTypes: Record<string, SampleTypeDef> = { ...current.sampleTypes }
   for (const [key, preset] of Object.entries(PRESET_CUSTOM_FIELDS.sampleTypes)) {
     const have = sampleTypes[key]
+    const icon = isSampleTypeIcon(have?.icon) ? have.icon : (preset.icon ?? defaultTypeIcon(key))
     sampleTypes[key] = have === undefined
       ? preset
-      : { ...have, ...(have.icon === undefined && preset.icon !== undefined ? { icon: preset.icon } : {}), fields: missing(have.fields, preset.fields) }
+      : { ...have, icon, fields: missing(have.fields, preset.fields) }
   }
   return {
     sampleTypes,
@@ -127,14 +112,14 @@ export function validateCustomFieldsConfig(raw: unknown): CustomFieldsConfig {
   for (const [key, value] of Object.entries(typesRaw as Record<string, unknown>)) {
     if (!KEY_RE.test(key)) return invalid(`invalid sample type key "${key}"`)
     const v = (value ?? {}) as Record<string, unknown>
-    const icon = SAMPLE_TYPE_ICONS.find(i => i === v.icon) ?? defaultTypeIcon(key)
+    const icon = isSampleTypeIcon(v.icon) ? v.icon : defaultTypeIcon(key)
     sampleTypes[key] = {
       label: typeof v.label === 'string' && v.label !== '' ? v.label : key,
       icon,
       fields: validateFieldDefs(v.fields ?? [], `sampleTypes.${key}`),
     }
   }
-  if (Object.keys(sampleTypes).length === 0) sampleTypes.general = { label: '通用', icon: 'archive', fields: [] }
+  if (Object.keys(sampleTypes).length === 0) sampleTypes.general = { label: '通用', icon: 'vial', fields: [] }
   return {
     sampleTypes,
     material: validateFieldDefs(c.material ?? [], 'material'),

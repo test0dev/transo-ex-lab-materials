@@ -1,11 +1,12 @@
 /** Settings: four categories (General, Reference data, Custom fields, Data tools), in Transo Reasona's Settings-panel vocabulary. */
 import { useState, type ReactNode } from 'react'
-import { SAMPLE_TYPE_ICONS } from '../core/enums.ts'
+import { SAMPLE_TYPE_ICONS, defaultTypeIcon, isSampleTypeIcon } from '../core/enums.ts'
 import type { CustomFieldsConfig, FieldDef, FieldType } from '../core/fields.ts'
 import type { InfoResponse } from '../shared/protocol.ts'
-import { L, typeIconLabel } from './i18n.ts'
+import { L } from './i18n.ts'
 import { formatError, useQuery, type LabApi } from './model.ts'
-import { Button, Input, PathLabel, Tag, icon, ICON, sampleTypeIcon } from './primitives.ts'
+import { Button, Input, PathLabel, Tag, icon, ICON } from './primitives.ts'
+import { sampleTypeIcon } from './type-icons.tsx'
 import { FormModal, Notice, Row, cx, type FormField } from './ui.tsx'
 import css from './settings.module.css'
 
@@ -164,7 +165,7 @@ export function SettingsView({ lab, info, operator, onOperator }: {
     else lab.toast(formatError(result.error))
   }
 
-  const iconField = (initial: string): FormField => ({ key: 'icon', label: L('图标', 'Icon'), kind: 'select', options: SAMPLE_TYPE_ICONS.map(k => ({ value: k, label: typeIconLabel(k) })), initial })
+  const iconField = (typeKey: string, stored: string | undefined): FormField => ({ key: 'icon', label: L('图标', 'Icon'), kind: 'icons', wide: true, initial: isSampleTypeIcon(stored) ? stored : defaultTypeIcon(typeKey) })
 
   const runDoctor = async (fix: boolean): Promise<void> => {
     const result = await lab.exec<DoctorReport>('doctor', { fix })
@@ -301,7 +302,7 @@ export function SettingsView({ lab, info, operator, onOperator }: {
               <>
                 <Group
                   title={L('样品类型', 'Sample types')}
-                  description={L('每种样品类型可以有自己的字段。', 'Each sample type can carry its own fields.')}
+                  description={L('每种样品类型可以有自己的字段。点一行的编辑可以更换图标。', 'Each sample type can carry its own fields. Edit a row to change its icon.')}
                   actions={<Button size="sm" variant="outline" icon={icon(ICON.plus, 16)} onClick={() => { setDialog('typeAdd') }}>{L('新增样品类型', 'Add sample type')}</Button>}
                 >
                   <DataTable
@@ -310,7 +311,7 @@ export function SettingsView({ lab, info, operator, onOperator }: {
                     rowKey={r => r.key}
                     empty={L('尚无样品类型', 'No sample types')}
                     columns={[
-                      { key: 'icon', header: L('图标', 'Icon'), narrow: true, render: r => <span className={css.typeIcon}>{sampleTypeIcon(r.icon, 18)}</span> },
+                      { key: 'icon', header: L('图标', 'Icon'), narrow: true, render: r => <span className={css.typeIcon}>{sampleTypeIcon(r.icon, r.key, 18)}</span> },
                       { key: 'label', header: L('名称', 'Name'), render: r => r.label },
                       { key: 'key', header: L('标识', 'Key'), render: r => <span className={css.mono}>{r.key}</span> },
                       { key: 'count', header: L('字段数', 'Fields'), narrow: true, render: r => String(r.count) },
@@ -394,11 +395,11 @@ export function SettingsView({ lab, info, operator, onOperator }: {
           fields={[
             { key: 'key', label: L('标识（字母数字下划线）', 'Key (letters, digits, underscore)'), required: true },
             { key: 'label', label: L('名称', 'Label'), required: true },
-            iconField('archive'),
+            iconField('general', 'vial'),
           ]}
           submitLabel={L('添加', 'Add')}
           onClose={close}
-          onSubmit={values => saveFields({ ...cf, sampleTypes: { ...cf.sampleTypes, [String(values.key).trim()]: { label: String(values.label).trim(), icon: SAMPLE_TYPE_ICONS.find(k => k === values.icon) ?? 'archive', fields: [] } } })}
+          onSubmit={values => saveFields({ ...cf, sampleTypes: { ...cf.sampleTypes, [String(values.key).trim()]: { label: String(values.label).trim(), icon: SAMPLE_TYPE_ICONS.find(k => k === values.icon) ?? 'vial', fields: [] } } })}
         />
       )}
       {editType !== undefined && cf?.sampleTypes[editType] !== undefined && (() => {
@@ -408,10 +409,10 @@ export function SettingsView({ lab, info, operator, onOperator }: {
           <FormModal
             title={L('编辑样品类型', 'Edit sample type')}
             description={editType}
-            fields={[{ key: 'label', label: L('名称', 'Label'), required: true, initial: def.label }, iconField(def.icon ?? 'archive')]}
+            fields={[{ key: 'label', label: L('名称', 'Label'), required: true, initial: def.label }, iconField(editType, def.icon)]}
             submitLabel={L('保存', 'Save')}
             onClose={() => { setEditType(undefined) }}
-            onSubmit={values => saveFields({ ...cf, sampleTypes: { ...cf.sampleTypes, [editType]: { ...def, label: String(values.label).trim(), icon: SAMPLE_TYPE_ICONS.find(k => k === values.icon) ?? 'archive' } } })}
+            onSubmit={values => saveFields({ ...cf, sampleTypes: { ...cf.sampleTypes, [editType]: { ...def, label: String(values.label).trim(), icon: SAMPLE_TYPE_ICONS.find(k => k === values.icon) ?? 'vial' } } })}
           />
         )
       })()}

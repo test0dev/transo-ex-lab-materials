@@ -4,7 +4,6 @@
  * primitives that newer hosts add are resolved by name with a primitive-only fallback.
  */
 import { createElement, type ComponentType, type ReactElement } from 'react'
-import type { SampleTypeIcon } from '../core/enums.ts'
 import * as P from '@deepseek-ai/dsh-client-ui-primitives'
 
 export {
@@ -87,18 +86,4 @@ export const ICON = {
   more: 'IconEllipsisOutlineRegular',
   info: 'IconInfoOutlineRegular',
   archive: 'IconArchiveOutlineRegular',
-  inspect: 'IconInspectOutlineRegular',
-  gauge: 'IconGaugeOutlineRegular',
-  globe: 'IconGlobeOutlineRegular',
-  branch: 'IconBranchOutlineRegular',
-  goal: 'IconGoalOutlineRegular',
-  shield: 'IconShieldOutlineRegular',
-  listPen: 'IconListPenOutlineRegular',
 } as const
-
-/** Icon of a sample type: its configured key resolved to a Transo Reasona primitive icon (the archive box when unset). */
-const TYPE_ICON_NAMES: Record<SampleTypeIcon, string> = {
-  archive: ICON.archive, data: ICON.data, inspect: ICON.inspect, gauge: ICON.gauge, globe: ICON.globe,
-  branch: ICON.branch, tree: ICON.tree, goal: ICON.goal, shield: ICON.shield, list: ICON.listPen,
-}
-export const sampleTypeIcon = (key: SampleTypeIcon | undefined, size = 16): ReactElement | null => icon(TYPE_ICON_NAMES[key ?? 'archive'], size)

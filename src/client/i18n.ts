@@ -33,8 +33,11 @@ export const equipmentStatusLabel = (s: string): string => ({
 })[s] ?? s
 
 export const typeIconLabel = (s: string): string => ({
-  archive: pair('收纳盒', 'Box'), data: pair('数据库', 'Database'), inspect: pair('放大镜', 'Magnifier'), gauge: pair('仪表', 'Gauge'), globe: pair('地球', 'Globe'),
-  branch: pair('分支', 'Branch'), tree: pair('树', 'Tree'), goal: pair('目标', 'Target'), shield: pair('盾牌', 'Shield'), list: pair('清单', 'List'),
+  vial: pair('样品管', 'Vial'), droplet: pair('液滴', 'Drop'), droplets: pair('多液滴', 'Drops'), microscope: pair('显微镜', 'Microscope'),
+  cell: pair('细胞', 'Cell'), dna: 'DNA', pipette: pair('移液器', 'Pipette'), molecule: pair('分子', 'Molecule'),
+  flask: pair('锥形瓶', 'Flask'), beaker: pair('烧杯', 'Beaker'), rack: pair('试管架', 'Rack'), syringe: pair('注射器', 'Syringe'),
+  virus: pair('病毒', 'Virus'), brain: pair('组织', 'Tissue'), biohazard: pair('生物危害', 'Biohazard'), pill: pair('化合物', 'Compound'),
+  ring: pair('环状', 'Ring'), thermometer: pair('温度计', 'Thermometer'),
 })[s] ?? s
 
 export const txLabel = (s: string): string => ({

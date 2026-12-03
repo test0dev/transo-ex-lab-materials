@@ -6,6 +6,7 @@ import { barcodeSvg, qrSvg, printLabels, type LabelSpec } from './labels.ts'
 import { L, actionLabel, anyStatusLabel, formatDateTime } from './i18n.ts'
 import { Button, Checkbox, Input, Menu, Modal, StateDot, Tag, icon, ICON, type TagTone } from './primitives.ts'
 import { ActiveContext, LayoutContext } from './layout.ts'
+import { IconPalette } from './type-icons.tsx'
 import css from './ui.module.css'
 
 export const cx = (...names: (string | false | undefined)[]): string => names.filter(Boolean).join(' ')
@@ -338,7 +339,7 @@ export function Timeline({ events }: { events: { id: string; ts: string; action:
 
 /* ------------------------------------------------------------------ forms */
 
-export type FieldKind = 'text' | 'number' | 'date' | 'datetime' | 'select' | 'bool'
+export type FieldKind = 'text' | 'number' | 'date' | 'datetime' | 'select' | 'bool' | 'icons'
 export type FormValue = string | boolean
 
 export interface FormField {
@@ -442,6 +443,7 @@ export function FormModal({ title, description, fields: fieldSource, submitLabel
     const value = values[f.key]
     const kind = f.kind ?? 'text'
     if (kind === 'bool') return <Checkbox checked={value === true} label={f.label} onChange={next => { set(f.key, next) }} />
+    if (kind === 'icons') return <IconPalette value={String(value ?? '')} onChange={next => { set(f.key, next) }} />
     if (kind === 'select') return <SelectMenu value={String(value ?? '')} options={f.options ?? []} label={f.label} onChange={next => { set(f.key, next) }} />
     const type = kind === 'number' ? 'number' : kind === 'date' ? 'date' : kind === 'datetime' ? 'datetime-local' : 'text'
     return (
