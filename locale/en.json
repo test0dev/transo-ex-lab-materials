@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lab materials (transo-lab-materials)",
+    "description": "Local lab materials manager covering samples, materials and equipment, with JSON data in a directory you choose, a CLI and skills for agents, a left-sidebar page, and a right-sidebar panel.",
+    "detail": "README_en.md"
+  }
+}

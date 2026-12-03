@@ -1,0 +1,274 @@
+/* Layout only. The settings vocabulary is Transo Reasona's own Settings panel: a category rail, 14px row titles with a 12px
+ * description, and 0.5px separators. Width adaptation uses the container, never the viewport. */
+
+.settings {
+  container-type: inline-size;
+  container-name: lab-settings;
+  min-width: 0;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Category rail: a scrolling row when narrow, a column beside the content when wide. */
+.nav {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navCell {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  white-space: nowrap;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .navCell:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+.navCellActive {
+  background: var(--dsw-specific-sidebar-nav-item-active);
+  color: var(--dsw-alias-label-primary);
+  font-weight: 500;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.groupText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.groupTitle {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.groupDescription {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.groupActions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.groupBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A setting: title and description on the left, the control on the right, a rule below. */
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.groupBody > :last-child {
+  border-bottom: none;
+}
+
+.settingText {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settingTitle {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.settingDescription {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.settingControl {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.settingInput {
+  width: 220px;
+  max-width: 100%;
+}
+
+.settingBelow {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.addInput {
+  width: 180px;
+  min-width: 0;
+}
+
+/* Tables: a muted header, one 0.5px rule per row, the wrapper scrolls sideways rather than squeezing columns. */
+.tableWrap {
+  min-width: 0;
+  margin-top: 4px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.table th {
+  padding: 8px 12px 8px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cellNarrow {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.cellEnd {
+  padding-right: 0;
+  text-align: end;
+}
+
+.tableEmpty {
+  padding: 16px 0;
+  color: var(--dsw-alias-label-tertiary);
+  text-align: center;
+}
+
+.mono {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 12px 0;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+@container lab-settings (min-width: 600px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    width: 152px;
+    overflow: visible;
+  }
+
+  .navCell {
+    height: 36px;
+  }
+}
+
+.typeIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--dsw-alias-label-secondary);
+}

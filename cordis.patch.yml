@@ -1,0 +1,6 @@
+- insert:
+    - id: transo-lab-materials
+      name: '@transo/transo-lab-materials'
+      config:
+        dataDir: ''
+        operator: ''
