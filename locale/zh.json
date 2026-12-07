@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "实验室物料管理 (transo-lab-materials)",
+    "title": "实验室物料管理",
     "description": "本地实验室物料管理插件：样品、物料与设备三个模块，数据以 JSON 存放在自定义目录，提供供 Agent 使用的 CLI 与 skills，以及左侧栏页面和右侧栏面板。",
     "detail": "README.md"
   }

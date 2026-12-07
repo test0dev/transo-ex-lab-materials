@@ -2,6 +2,7 @@
   "name": "@transo/transo-lab-materials",
   "version": "0.1.0",
   "private": true,
+  "icon": "./icon.svg",
   "description": "Local laboratory materials manager for Transo Reasona: samples, materials and equipment with JSON storage, agent CLI, skills and a right-sidebar panel",
   "type": "module",
   "main": "lib/index.js",
@@ -17,6 +18,7 @@
   },
   "files": [
     "lib",
+    "icon.svg",
     "locale/*.json",
     "skills",
     "cordis.patch.yml",
