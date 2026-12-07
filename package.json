@@ -38,6 +38,7 @@
     }
   },
   "scripts": {
+    "prepare": "tsdown",
     "build": "rm -rf lib && tsdown",
     "watch": "tsdown --watch",
     "typecheck": "tsc --noEmit",
