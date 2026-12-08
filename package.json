@@ -1,6 +1,6 @@
 {
   "name": "@transo/transo-lab-materials",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "author": "Transo",
   "homepage": "https://github.com/test0dev/transo-ex-lab-materials#readme",
@@ -48,7 +48,7 @@
     }
   },
   "scripts": {
-    "prepare": "node scripts/setup-hooks.mjs",
+    "hooks": "node scripts/setup-hooks.mjs",
     "build": "rm -rf lib && tsdown",
     "watch": "tsdown --watch",
     "typecheck": "tsc --noEmit",
