@@ -1,7 +1,14 @@
 {
   "name": "@transo/transo-lab-materials",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
+  "license": "MIT",
+  "author": "Transo",
+  "homepage": "https://github.com/test0dev/transo-ex-lab-materials#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/test0dev/transo-ex-lab-materials"
+  },
+  "packageManager": "pnpm@10.33.4",
   "icon": "./icon.svg",
   "description": "Local laboratory materials manager for Transo Reasona: samples, materials and equipment with JSON storage, agent CLI, skills and a right-sidebar panel",
   "type": "module",
@@ -22,6 +29,7 @@
     "locale/*.json",
     "skills",
     "cordis.patch.yml",
+    "LICENSE",
     "README*.md"
   ],
   "dsh": {
@@ -40,10 +48,12 @@
     }
   },
   "scripts": {
+    "prepare": "node scripts/setup-hooks.mjs",
     "build": "rm -rf lib && tsdown",
     "watch": "tsdown --watch",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
+    "verify": "node scripts/verify-plugin.mjs",
     "lab": "node lib/cli.js"
   },
   "engines": {
